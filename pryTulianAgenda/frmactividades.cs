@@ -22,8 +22,6 @@ namespace pryTulianAgenda
             clsbasededatos conexion = new clsbasededatos();
             conexion.ConectarBD();
             conexion.Agregaractividades(txtactividad.Text, Convert.ToDateTime(dtpfecha.Value), txtobservacion.Text);
-
-
         }
 
         private void btncancelar_Click(object sender, EventArgs e)

@@ -25,7 +25,7 @@ namespace pryTulianAgenda
                 nombreBaseDeDatos = coneccionBaseDatos.Database;
                 coneccionBaseDatos.Open();
 
-                MessageBox.Show("Conectado a " + nombreBaseDeDatos);
+                //MessageBox.Show("Conectado a " + nombreBaseDeDatos);
             }
             catch (Exception error)
             {
@@ -33,7 +33,33 @@ namespace pryTulianAgenda
             }
 
         }
-        public void Agregaractividades(String Asunto, DateTime Fecha, String Observaciones)
+        public void ListarDatos(DataGridView dgvactividades)
+        {
+            try
+            {
+                
+                coneccionBaseDatos = new OleDbConnection(cadenaConexion);
+
+                
+                coneccionBaseDatos.Open();
+                comandoBaseDatos = new OleDbCommand();
+                comandoBaseDatos.Connection = coneccionBaseDatos;
+
+                
+                comandoBaseDatos.CommandText = "SELECT * FROM Actividades";
+                lectorDataReader = comandoBaseDatos.ExecuteReader();
+
+                while (lectorDataReader.Read())
+                {
+                    dgvactividades.Rows.Add(lectorDataReader[0], lectorDataReader[1], lectorDataReader[2], lectorDataReader[3]);
+                }
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.Message);
+            }
+        }
+        public void Agregaractividades(String asd, DateTime Fecha, String Observaciones)
         {
             try
             {
@@ -44,7 +70,7 @@ namespace pryTulianAgenda
                 "INSERT INTO Actividades (Asunto, Fecha, Observaciones) " +
                 "VALUES (?, ?, ?)";
                                 
-                comandoBaseDatos.Parameters.AddWithValue("?", Asunto);
+                comandoBaseDatos.Parameters.AddWithValue("?", asd);
                 comandoBaseDatos.Parameters.AddWithValue("?", Fecha);
                 comandoBaseDatos.Parameters.AddWithValue("?", Observaciones);
                 comandoBaseDatos.ExecuteNonQuery();
